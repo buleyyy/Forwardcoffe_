@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+  <circle cx="540" cy="540" r="540" fill="#F5F1E8"/>
+  <g fill="none" stroke="#1F2A20" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">
+    <!-- bottle body -->
+    <path d="M420 360 L420 300 Q420 260 460 260 L620 260 Q660 260 660 300 L660 360"/>
+    <rect x="400" y="360" width="280" height="420" rx="40"/>
+    <!-- cap -->
+    <rect x="470" y="220" width="140" height="40" rx="8"/>
+    <!-- label band -->
+    <line x1="400" y1="470" x2="680" y2="470"/>
+    <line x1="400" y1="620" x2="680" y2="620"/>
+  </g>
+</svg>

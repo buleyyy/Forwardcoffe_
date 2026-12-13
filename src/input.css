@@ -27,7 +27,7 @@
   }
 
   img {
-    background-color: #f1eee5;
+    background-color: #ffffff00;
   }
 
   :focus-visible {
@@ -37,5 +37,124 @@
 
   [hidden] {
     display: none !important;
+  }
+
+  /* Keep long words and links inside the phone screen. */
+  p,
+  li,
+  dd,
+  h1,
+  h2,
+  h3 {
+    overflow-wrap: break-word;
+  }
+}
+
+@layer components {
+  /* Glass buttons: .btn-glass = forest green (primary), .btn-glass-soft = frosted green tint (secondary) */
+  .btn-glass,
+  .btn-glass-soft {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 2.75rem;
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    backdrop-filter: blur(14px) saturate(160%);
+    transition: box-shadow 0.2s ease, filter 0.2s ease, transform 0.12s ease;
+  }
+
+  /* specular highlight on the top half of the glass */
+  .btn-glass::before,
+  .btn-glass-soft::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0) 52%);
+  }
+
+  .btn-glass {
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: linear-gradient(135deg, rgba(70, 118, 84, 0.94) 0%, rgba(36, 72, 50, 0.96) 100%);
+    box-shadow:
+      0 8px 20px -8px rgba(36, 72, 50, 0.55),
+      inset 0 1px 0 rgba(255, 255, 255, 0.38),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.12);
+  }
+
+  .btn-glass:hover {
+    filter: brightness(1.1);
+    box-shadow:
+      0 12px 26px -8px rgba(36, 72, 50, 0.6),
+      inset 0 1px 0 rgba(255, 255, 255, 0.5),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.12);
+  }
+
+  .btn-glass-soft {
+    color: #1f2a20;
+    border: 1px solid rgba(52, 96, 68, 0.28);
+    background: linear-gradient(135deg, rgba(218, 230, 212, 0.74) 0%, rgba(190, 214, 190, 0.52) 100%);
+    box-shadow:
+      0 6px 16px -8px rgba(36, 72, 50, 0.35),
+      inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  }
+
+  .btn-glass-soft:hover {
+    border-color: rgba(52, 96, 68, 0.45);
+    background: linear-gradient(135deg, rgba(218, 230, 212, 0.9) 0%, rgba(176, 206, 180, 0.7) 100%);
+    box-shadow:
+      0 10px 22px -8px rgba(36, 72, 50, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  }
+
+  .btn-glass:active,
+  .btn-glass-soft:active {
+    transform: scale(0.98);
+  }
+
+  /* icon-only variant (mobile menu toggle), 44x44 touch target */
+  .btn-glass-icon {
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+  }
+
+  @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    .btn-glass-soft {
+      background: linear-gradient(135deg, #dce8d6 0%, #c3d9c3 100%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn-glass,
+    .btn-glass-soft {
+      transition: none;
+    }
+    .btn-glass:active,
+    .btn-glass-soft:active {
+      transform: none;
+    }
+  }
+}
+
+/* Phone type scale: smaller headings so lines fit on a 320-639px screen.
+   These rules stay after the utilities layer so they win on phones. */
+@media (max-width: 639px) {
+  .text-display-hero {
+    font-size: 2.125rem; /* 34px */
+    line-height: 2.5rem; /* 40px */
+  }
+
+  .text-headline-lg {
+    font-size: 1.625rem; /* 26px */
+    line-height: 2rem; /* 32px */
+  }
+
+  .text-headline-md {
+    font-size: 1.3125rem; /* 21px */
+    line-height: 1.75rem; /* 28px */
   }
 }

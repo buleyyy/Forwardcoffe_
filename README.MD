@@ -2,24 +2,24 @@
 
 **Move Forward, One Sip at a Time.**
 
-Forward Coffee is a coffee brand built around the idea of accompanying everyday journeys through quality coffee, simplicity, and meaningful experiences.
+FORWARD COFFEE is a beverage brand built from simple steps and growing through learning, exploration, and better quality.
 
-This repository contains the source code for the official Forward Coffee website, designed as an informational and brand experience platform.
+This repository contains the source code for the official FORWARD COFFEE website.
 
 ## About the Project
 
-The Forward Coffee website is designed to introduce the brand, communicate its identity, and provide visitors with useful information about coffee.
-
-Rather than functioning as an online ordering platform, the website focuses on brand storytelling, product information, coffee education, and editorial content.
+The website introduces the brand, its drinks, and its everyday-lifestyle character. It is not an online ordering platform, a roastery, or a coffee-education/publication site.
 
 ## Brand Identity
 
 | Element | Description |
 |---|---|
 | Brand | Forward Coffee |
-| Tagline | Move Forward, One Sip at a Time |
-| Personality | Calm, Classy, Quiet Confidence |
-| Positioning | Daily Coffee |
+| Primary Tagline | Good Things Ahead. |
+| Supporting Tagline | Move Forward, One Sip at a Time. |
+| Positioning | Freshly Made, Ready to Go. |
+| Philosophy | Keep Growing, Keep Moving Forward. |
+| Personality | Calm and confident, warm and approachable, premium minimalist |
 | Target Audience | Gen Z and everyday coffee enthusiasts |
 | Price Range | IDR 15,000 – 25,000 |
 | Visual Direction | Clean, Minimalist, Editorial |
@@ -27,11 +27,10 @@ Rather than functioning as an online ordering platform, the website focuses on b
 
 ## Website Features
 
-- **Brand Introduction** — Introduces Forward Coffee, its philosophy, and brand identity.
-- **Product Information** — Presents the coffee products and their characteristics.
-- **Coffee Knowledge** — Educational content covering coffee beans, brewing methods, coffee origins, and related topics.
-- **Journal & Articles** — Editorial content featuring coffee insights, stories, and discoveries.
-- **About Us** — Provides information about the brand and its background.
+- **Home** — Hero, brand introduction, featured menu, brand values, journal teaser, community, and contact.
+- **About** — Brand story, vision, mission, beliefs, and promise.
+- **Coffee Journal** — A space for light stories and everyday moments (entries to be added only when real content exists).
+- **Coffee Community** — A section on the home page inviting customers to share and grow with the brand.
 - **Responsive Design** — Optimized for desktop and mobile experiences.
 
 ## Technology Stack
@@ -50,8 +49,11 @@ forward-coffee/
 ├── src/                            # Source code
 ├── index.html                      # Main landing page
 ├── about.html                      # Brand information
-├── article.html                    # Article page
+├── article.html                    # Redirect stub to journal.html (safe to delete)
 ├── journal.html                    # Coffee journal
+├── scripts/build.mjs               # Builds the public folder (dist/)
+├── social-media/                   # Social media design work (not published)
+├── dist/                           # Build output — this is what gets hosted
 ├── package.json                    # Project dependencies
 ├── package-lock.json               # Dependency lockfile
 ├── tailwind.config.js              # Tailwind configuration
@@ -96,7 +98,27 @@ npm run
 
 Run the development script configured in `package.json`.
 
+After changing HTML classes, rebuild the stylesheet:
+
+```bash
+npm run build:css
+```
+
 Alternatively, open `index.html` using a local development server such as VS Code Live Server.
+
+## Publishing the Website
+
+Only the website is published. The design folders (`social-media/`) and the unused photos stay out of the deploy.
+
+Build the public folder:
+
+```bash
+npm run build
+```
+
+This writes `dist/` with the pages, the compiled stylesheet, the scripts and only the images the pages use. Upload the `dist` folder to your host, for example by drag and drop on Netlify Drop (`https://app.netlify.com/drop`) or with `npx vercel dist --prod`.
+
+Run `npm run build` again after you change a page, an image or a style.
 
 ## Development Principles
 

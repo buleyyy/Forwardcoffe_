@@ -116,7 +116,24 @@ Build the public folder:
 npm run build
 ```
 
-This writes `dist/` with the pages, the compiled stylesheet, the scripts and only the images the pages use. Upload the `dist` folder to your host, for example by drag and drop on Netlify Drop (`https://app.netlify.com/drop`) or with `npx vercel dist --prod`.
+This writes `dist/` with the pages, the compiled stylesheet, the scripts and only the images the pages use.
+
+### Netlify (auto deploy)
+
+The site deploys from GitHub. Netlify runs the same build on every push to `main`.
+
+- Build command: `npm run build` (set in `netlify.toml`)
+- Publish directory: `dist`
+
+To update the website: change a file, commit it, and push to `main`. Netlify rebuilds and publishes in about one minute.
+
+Photos go into `assets/potential/`. Git ignores `assets/` by default, so a new photo must be added by hand:
+
+```bash
+git add -f assets/potential/your-photo.jpg
+```
+
+You can also upload `dist/` by hand: drag the folder to Netlify Drop (`https://app.netlify.com/drop`) or run `npx vercel dist --prod`.
 
 Run `npm run build` again after you change a page, an image or a style.
 
